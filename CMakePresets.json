@@ -1,0 +1,92 @@
+{
+    "version": 6,
+    "cmakeMinimumRequired": { "major": 3, "minor": 25, "patch": 0 },
+
+    "configurePresets": [
+        {
+            "name": "base",
+            "hidden": true,
+            "binaryDir": "${sourceDir}/build/${presetName}",
+            "installDir": "${sourceDir}/install/${presetName}",
+            "cacheVariables": {
+                "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+            }
+        },
+        {
+            "name": "debug",
+            "displayName": "Debug (sanitizers + tests + benchmarks)",
+            "inherits": "base",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "MYPROJECT_BUILD_TESTS": "ON",
+                "MYPROJECT_BUILD_BENCHMARKS": "ON",
+                "MYPROJECT_ENABLE_SANITIZERS": "ON",
+                "MYPROJECT_ENABLE_LTO": "OFF"
+            }
+        },
+        {
+            "name": "release",
+            "displayName": "Release (LTO + benchmarks only)",
+            "inherits": "base",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "MYPROJECT_BUILD_TESTS": "OFF",
+                "MYPROJECT_BUILD_BENCHMARKS": "ON",
+                "MYPROJECT_ENABLE_SANITIZERS": "OFF",
+                "MYPROJECT_ENABLE_LTO": "ON"
+            }
+        },
+        {
+            "name": "relwithdebinfo",
+            "displayName": "RelWithDebInfo (everything on, no sanitizers)",
+            "inherits": "base",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+                "MYPROJECT_BUILD_TESTS": "ON",
+                "MYPROJECT_BUILD_BENCHMARKS": "ON",
+                "MYPROJECT_ENABLE_SANITIZERS": "OFF",
+                "MYPROJECT_ENABLE_LTO": "OFF"
+            }
+        },
+        {
+            "name": "ci",
+            "displayName": "CI (tests only, fast)",
+            "inherits": "base",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "MYPROJECT_BUILD_TESTS": "ON",
+                "MYPROJECT_BUILD_BENCHMARKS": "OFF",
+                "MYPROJECT_ENABLE_SANITIZERS": "OFF",
+                "MYPROJECT_ENABLE_LTO": "OFF"
+            }
+        }
+    ],
+
+    "buildPresets": [
+        { "name": "debug",          "configurePreset": "debug" },
+        { "name": "release",        "configurePreset": "release" },
+        { "name": "relwithdebinfo", "configurePreset": "relwithdebinfo" },
+        { "name": "ci",             "configurePreset": "ci" }
+    ],
+
+    "testPresets": [
+        {
+            "name": "debug",
+            "configurePreset": "debug",
+            "output": { "outputOnFailure": true },
+            "execution": { "noTestsAction": "error" }
+        },
+        {
+            "name": "relwithdebinfo",
+            "configurePreset": "relwithdebinfo",
+            "output": { "outputOnFailure": true },
+            "execution": { "noTestsAction": "error" }
+        },
+        {
+            "name": "ci",
+            "configurePreset": "ci",
+            "output": { "outputOnFailure": true },
+            "execution": { "noTestsAction": "error" }
+        }
+    ]
+}

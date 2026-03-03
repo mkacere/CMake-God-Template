@@ -1,0 +1,8 @@
+build/
+install/
+compile_commands.json
+.cache/
+.clangd/
+*.swp
+*.swo
+*~
