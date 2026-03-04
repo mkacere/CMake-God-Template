@@ -5,7 +5,6 @@ add_library(MyProject::Utils ALIAS MyProject_Utils)
 
 target_include_directories(MyProject_Utils
     PUBLIC
-        ${PROJECT_INCLUDE_DIR}/myproject/utils
         ${PROJECT_INCLUDE_DIR}
 )
 

@@ -29,26 +29,40 @@ option(MYPROJECT_BUILD_TESTS       "Build unit tests"            ${PROJECT_IS_TO
 option(MYPROJECT_BUILD_BENCHMARKS  "Build benchmarks"            ${PROJECT_IS_TOP_LEVEL})
 option(MYPROJECT_ENABLE_SANITIZERS "Enable ASan/UBSan in Debug"  OFF)
 option(MYPROJECT_ENABLE_LTO        "Enable LTO in Release"       OFF)
+option(MYPROJECT_ENABLE_CLANG_TIDY "Enable clang-tidy"           OFF)
 
 # ── Compiler warnings ──────────────────────────────────────────────────────
 include(cmake/CompilerWarnings.cmake)
+
+# ── Clang Tidy ──────────────────────────────────────────────────────
+if(MYPROJECT_ENABLE_CLANG_TIDY)
+    find_program(CLANG_TIDY_EXE NAMES clang-tidy)
+    if(CLANG_TIDY_EXE)
+        set(CMAKE_CXX_CLANG_TIDY
+                ${CLANG_TIDY_EXE}
+                --extra-arg=/EHsc
+        )
+    else()
+        message(WARNING "clang-tidy not found")
+    endif()
+endif()
 
 # ── Sanitizers ──────────────────────────────────────────────────────────────
 add_library(project_sanitizers INTERFACE)
 
 if(MYPROJECT_ENABLE_SANITIZERS)
-    target_compile_options(project_sanitizers
-        INTERFACE
-            $<$<CXX_COMPILER_ID:GNU,Clang,AppleClang>:
+    if(WIN32)
+        message(STATUS "Sanitizers disabled on Windows – use Linux/CI instead.")
+    else()
+        target_compile_options(project_sanitizers
+                INTERFACE
                 -fsanitize=address,undefined -fno-omit-frame-pointer
-            >
-    )
-    target_link_options(project_sanitizers
-        INTERFACE
-            $<$<CXX_COMPILER_ID:GNU,Clang,AppleClang>:
+        )
+        target_link_options(project_sanitizers
+                INTERFACE
                 -fsanitize=address,undefined
-            >
-    )
+        )
+    endif()
 endif()
 
 # ── LTO ─────────────────────────────────────────────────────────────────────

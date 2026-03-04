@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <numeric>
 #include <stdexcept>
+#include <string>
 
 namespace myproject::core {
 
@@ -51,7 +52,7 @@ auto DataProcessor::name() const noexcept -> const std::string& {
 }
 
 auto DataProcessor::sorted_data() const -> std::vector<double> {
-    auto copy = m_data;
+    std::vector<double> copy = m_data;
     std::ranges::sort(copy);
     return copy;
 }

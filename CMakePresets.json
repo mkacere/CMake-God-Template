@@ -9,8 +9,9 @@
             "binaryDir": "${sourceDir}/build/${presetName}",
             "installDir": "${sourceDir}/install/${presetName}",
             "cacheVariables": {
-                "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
-            }
+                "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+                "CMAKE_C_COMPILER": "clang-cl",
+                "CMAKE_CXX_COMPILER": "clang-cl"            }
         },
         {
             "name": "debug",
@@ -66,7 +67,7 @@
         { "name": "debug",          "configurePreset": "debug" },
         { "name": "release",        "configurePreset": "release" },
         { "name": "relwithdebinfo", "configurePreset": "relwithdebinfo" },
-        { "name": "ci",             "configurePreset": "ci" }
+        { "name": "ci",            "configurePreset": "ci" }
     ],
 
     "testPresets": [

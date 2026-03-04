@@ -5,7 +5,6 @@ add_library(MyProject::Core ALIAS MyProject_Core)
 
 target_include_directories(MyProject_Core
     PUBLIC
-        ${PROJECT_INCLUDE_DIR}/myproject/core
         ${PROJECT_INCLUDE_DIR}
 )
 
